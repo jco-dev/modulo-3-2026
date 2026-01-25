@@ -26,6 +26,15 @@
             <li style="color:<?= $tarea->color; ?>"><?php echo $tarea->titulo ?></li>
         <?php endforeach; ?>
     </ul>
+
+
+    <hr>
+    <h3>Agregar tarea</h3>
+    <form action="crear-tarea.php" method="POST">
+        <input type="text" name="titulo" placeholder="Ingrese el título de la tarea" required />
+        <input type="color" name="color" required />
+        <input type="submit" value="Guardar" />
+    </form>
 </body>
 
 </html>

@@ -15,7 +15,7 @@
         <?php
         // foreach ($tareas as $indice => $td)
         foreach ($tareasCompletadas as $tarea): ?>
-            <li><?php echo $tarea->titulo ?></li>
+            <li style="color:<?= $tarea->color; ?>"><?php echo $tarea->titulo ?></li>
         <?php endforeach; ?>
     </ul>
 
@@ -23,7 +23,7 @@
     <ul>
         <?php
         foreach ($tareasPendientes as $tarea): ?>
-            <li><?php echo $tarea->titulo ?></li>
+            <li style="color:<?= $tarea->color; ?>"><?php echo $tarea->titulo ?></li>
         <?php endforeach; ?>
     </ul>
 </body>

@@ -13,9 +13,18 @@
     <h3>Tareas completadas</h3>
     <ul>
         <?php
-        // foreach ($tareas as $indice => $td)
         foreach ($tareasCompletadas as $tarea): ?>
-            <li style="color:<?= $tarea->color; ?>"><?php echo $tarea->titulo ?></li>
+            <li style="color:<?= $tarea->color; ?>"><?php echo $tarea->titulo ?>
+                <form action="actualizar-tarea.php" method="post" style="display: inline;">
+                    <input type="hidden" name="id" value="<?= $tarea->id ?>">
+                    <input type="hidden" name="completado" value="0">
+                    <input type="submit" value="Pendientes">
+                </form>
+                <form onsubmit="return confirm('¿Estas seguro de eliminar la tarea?');" action="eliminar-tarea.php" method="post" style="display: inline;">
+                    <input type="hidden" name="id" value="<?= $tarea->id ?>">
+                    <input type="submit" value="Eliminar">
+                </form>
+            </li>
         <?php endforeach; ?>
     </ul>
 
@@ -23,13 +32,32 @@
     <ul>
         <?php
         foreach ($tareasPendientes as $tarea): ?>
-            <li style="color:<?= $tarea->color; ?>"><?php echo $tarea->titulo ?></li>
+            <li style="color:<?= $tarea->color; ?>"><?php echo $tarea->titulo ?>
+                <form action="actualizar-tarea.php" method="post" style="display: inline;">
+                    <input type="hidden" name="id" value="<?= $tarea->id ?>">
+                    <input type="hidden" name="completado" value="1">
+                    <input type="submit" value="Completar">
+                </form>
+                <form onsubmit="return confirm('¿Estas seguro de eliminar la tarea?');" action="eliminar-tarea.php" method="post" style="display: inline;">
+                    <input type="hidden" name="id" value="<?= $tarea->id ?>">
+                    <input type="submit" value="Eliminar">
+                </form>
+            </li>
         <?php endforeach; ?>
     </ul>
 
 
     <hr>
     <h3>Agregar tarea</h3>
+
+    <?php if (!empty($_SESSION['errores'])): ?>
+        <ul>
+            <?php foreach($_SESSION['errores'] as $mensaje):?>
+                <li style="color: red;"><?= $mensaje ?></li>
+            <?php endforeach; ?>
+        </ul>
+    <?php endif;  unset($_SESSION['errores']); ?>
+
     <form action="crear-tarea.php" method="POST">
         <input type="text" name="titulo" placeholder="Ingrese el título de la tarea" required />
         <input type="color" name="color" required />

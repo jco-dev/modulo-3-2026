@@ -1,5 +1,7 @@
 <?php
 
+session_start();
+
 $config = require 'config.php';
 
 if($config["error"]){
@@ -15,5 +17,6 @@ if($config["error"]){
 
 require 'Database/Conexion.php';
 require 'Database/GeneradorConsultar.php';
+require 'Database/Validador.php';
 
 return new GeneradorConsultas(Conexion::conectar($config["database"]));

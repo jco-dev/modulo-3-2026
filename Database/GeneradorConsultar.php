@@ -8,7 +8,7 @@ class GeneradorConsultas
 
     public function obtenerRegistros($tabla, $clase)
     {
-        $query = $this->pdo->prepare("SELECT * FROM {$tabla}");
+        $query = $this->pdo->prepare("SELECT * FROM {$tabla} ");
         $query->execute();
 
         return $query->fetchAll(PDO::FETCH_CLASS, $clase);
@@ -26,7 +26,42 @@ class GeneradorConsultas
             $query = $this->pdo->prepare($sql);
             $query->execute($parametros);
         } catch (PDOException $e) {
-            die('Error al insertar en la base de datos: ' . $e->getMessage());
+             die("Error al insertar en la {$tabla}: " . $e->getMessage());
+        }
+    }
+
+    public function actualizar($tabla, $id, $parametros)
+    {
+
+        // SQL: UPDATE tabla SET columna1 = :columna1, columna2 = :columna2 WHERE id = :id;
+
+        // $columnas = array_map(fn($columna) => "{$columna} = :{$columna}", $columnas);
+        $columnas = implode(', ', array_map(function ($columna) {
+            return "{$columna} = :{$columna}";
+        }, array_keys($parametros)));
+
+        $sql = "UPDATE {$tabla} SET {$columnas} WHERE id=:id";
+
+        try {
+            $query = $this->pdo->prepare($sql);
+            // $parametros['id'] = $id;
+            // array_merge($parametros, ['id' => $id]);
+            $query->execute([...$parametros, 'id' => $id]);
+        } catch (PDOException $e) {
+            die("Error al actualizar en la {$tabla}: " . $e->getMessage());
+        }
+    }
+
+    public function eliminar($tabla, $id)
+    {
+        $sql = "DELETE FROM {$tabla} WHERE id=:id";
+         try {
+            $query = $this->pdo->prepare($sql);
+            // $parametros['id'] = $id;
+            // array_merge($parametros, ['id' => $id]);
+            $query->execute(['id' => $id]);
+        } catch (PDOException $e) {
+             die("Error al eliminar en la {$tabla}: " . $e->getMessage());
         }
     }
 }

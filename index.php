@@ -7,9 +7,6 @@ $query = require 'bootstrap.php';
 
 $tareas = $query->obtenerRegistros('tareas', 'Tarea');
 
-$tareas[0]->cambiarColor(ColoresEnum::BLUE->value);
-$tareas[1]->cambiarColor(ColoresEnum::GREEN->value);
-
 $tareasCompletadas = array_filter($tareas, function ($tarea) {
     return $tarea->completado;
 });

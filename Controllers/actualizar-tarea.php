@@ -1,13 +1,10 @@
 <?php
 
-$query = require 'bootstrap.php';
-
-$query->actualizar(
+App::get('database')->actualizar(
     'tareas',
     $_POST['id'],
     [
         'completado' => $_POST['completado'],
-        'color' => 'red',
     ]
 );
 

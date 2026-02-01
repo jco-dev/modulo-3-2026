@@ -1,8 +1,6 @@
 <?php
 
-$query = require 'bootstrap.php';
-
-$query->eliminar(
+App::get('database')->eliminar(
     'tareas',
     $_POST['id']
 );

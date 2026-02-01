@@ -1,18 +1,10 @@
 <?php
 
-require 'funciones.php';
-require 'Models/Tarea.php';
-require 'Enums/ColoresEnum.php';
-$query = require 'bootstrap.php';
+$query = require 'Core/bootstrap.php';
+$rutas = require 'routes.php';
 
-$tareas = $query->obtenerRegistros('tareas', 'Tarea');
+$url = Request::url();
 
-$tareasCompletadas = array_filter($tareas, function ($tarea) {
-    return $tarea->completado;
-});
-
-$tareasPendientes = array_filter($tareas, function ($tarea) {
-    return !$tarea->completado;
-});
-
-require 'index.view.php';
+$router = new Router;
+$router->routes($rutas);
+require $router->redirect($url);

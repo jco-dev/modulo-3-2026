@@ -1,8 +1,5 @@
 <?php
 
-
-$query = require 'bootstrap.php';
-
 $reglas = [
     'titulo' => 'required|min:5|max:200',
     'color'  => 'color_hexadecimal'
@@ -22,7 +19,7 @@ $validador = new Validador();
 $validador->setReglas($reglas, $mensajes);
 
 if ($validador->validar($_POST)) {
-    $query->insertar(
+    App::get('database')->insertar(
         'tareas',
         [
             'titulo' => $_POST["titulo"],

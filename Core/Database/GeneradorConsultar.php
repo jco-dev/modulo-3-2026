@@ -64,4 +64,13 @@ class GeneradorConsultas
              die("Error al eliminar en la {$tabla}: " . $e->getMessage());
         }
     }
+
+    public function buscar($tabla, $id)
+    {
+        $sql = "SELECT * FROM {$tabla} WHERE id=:id LIMIT 0, 1";
+        $query = $this->pdo->prepare($sql);
+        $query->execute(['id' => $id]);
+
+        return $query->fetch(PDO::FETCH_ASSOC);
+    }
 }

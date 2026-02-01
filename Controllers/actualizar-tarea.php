@@ -1,11 +1,12 @@
 <?php
 
-App::get('database')->actualizar(
-    'tareas',
-    $_POST['id'],
+$tarea = Tarea::buscar($_POST['id']);
+
+$tarea->actualizar(
     [
         'completado' => $_POST['completado'],
     ]
 );
+
 
 header('Location: /');

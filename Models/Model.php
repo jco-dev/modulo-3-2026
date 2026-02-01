@@ -2,37 +2,61 @@
 
 class Model
 {
-    public function construirCadena()
+    protected $propiedades = [];
+    protected $tabla;
+
+
+    public function __construct(array $propiedades = [])
     {
-        $clase = new ReflectionClass($this);
-        $propiedades = $clase->getProperties();
-
-        $cadena = "";
-        foreach ($propiedades as $propiedad) {
-            $nombrePropiedad = $propiedad->name;
-            $valorPropiedad = $this->$nombrePropiedad;
-
-            //$cadena .= "{$nombrePropiedad}: {$valorPropiedad}\n";
-
-            $cadena .= sprintf(
-                "%s: %s\n",
-                $nombrePropiedad,
-                is_bool($valorPropiedad) ? var_export($valorPropiedad, true) : $valorPropiedad
-            );
-        }
-
-        return $cadena;
+        $this->propiedades = $propiedades;
     }
 
-    public function guardar(string|null $nombreArchivo = null)
+    public function getTable()
     {
-        if (is_null($nombreArchivo)) {
-            $clase = new ReflectionClass($this);
-            $nombreArchivo = lcfirst($clase->getShortName()) . ".txt";
+        return $this->tabla;
+    }
+
+    public function setPropiedades($propiedades)
+    {
+        $this->propiedades = array_merge($this->propiedades, $propiedades);
+        return $this;
+    }
+
+    public static function insertar(array $propiedades)
+    {
+        $model = new static(); // Tarea => new Tarea();
+        $model->propiedades = $propiedades;
+        $model->guardar();
+        return $model;
+    }
+
+    private function guardar()
+    {
+        if (empty($this->tabla)) {
+            throw new Exception("La propiedad 'tabla' no está definida.");
         }
 
-        $archivo = fopen($nombreArchivo, 'w');
-        fwrite($archivo, $this->construirCadena());
-        fclose($archivo);
+        App::get('database')->insertar($this->tabla, $this->propiedades);
+    }
+
+    public static function buscar($id)
+    {
+        $modelo = new static();
+        $propiedades = App::get('database')->buscar($modelo->getTable(), $id);
+        $modelo->setPropiedades($propiedades);
+        return $modelo;
+    }
+
+    public  function actualizar($propiedades)
+    {
+        App::get('database')->actualizar($this->getTable(), $this->propiedades['id'], $propiedades);
+        $this->setPropiedades($propiedades);
+        return $this;
+    }
+
+    public function eliminar()
+    {
+        App::get('database')->eliminar($this->getTable(), $this->propiedades['id']);
+        return $this;
     }
 }

@@ -1,8 +1,6 @@
 <?php
 
-App::get('database')->eliminar(
-    'tareas',
-    $_POST['id']
-);
+$tarea = Tarea::buscar($_POST['id']);
+$tarea->eliminar();
 
 header('Location: /');

@@ -9,13 +9,5 @@ class Tarea extends Model
     public string $color = '#000000';
     public bool $completado = false;
 
-    public function completado()
-    {
-        $this->completado = true;
-    }
-
-    public function cambiarColor(string $nuevoColor)
-    {
-        $this->color = $nuevoColor;
-    }
+    protected $tabla = 'tareas';
 }

@@ -19,8 +19,7 @@ $validador = new Validador();
 $validador->setReglas($reglas, $mensajes);
 
 if ($validador->validar($_POST)) {
-    App::get('database')->insertar(
-        'tareas',
+    Tarea::insertar(
         [
             'titulo' => $_POST["titulo"],
             'color' => $_POST["color"],

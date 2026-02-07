@@ -6,12 +6,12 @@ class GeneradorConsultas
         protected $pdo
     ) {}
 
-    public function obtenerRegistros($tabla, $clase)
+    public function obtenerRegistros($tabla)
     {
         $query = $this->pdo->prepare("SELECT * FROM {$tabla} ");
         $query->execute();
 
-        return $query->fetchAll(PDO::FETCH_CLASS, $clase);
+        return $query->fetchAll(PDO::FETCH_ASSOC);
     }
 
     public function insertar($tabla, $parametros)
@@ -72,5 +72,23 @@ class GeneradorConsultas
         $query->execute(['id' => $id]);
 
         return $query->fetch(PDO::FETCH_ASSOC);
+    }
+
+    public function buscarPor($tabla, $parametros)
+    {
+        // SQL: SELECT * FROM tabla WHERE columna1 = :columna1 AND columna2 = :columna2;
+        $columnas = implode(' AND ', array_map(function ($columna) {
+            return "{$columna} = :{$columna}";
+        }, array_keys($parametros)));
+
+        $sql = "SELECT * FROM {$tabla} WHERE {$columnas}";
+        try {
+            $query = $this->pdo->prepare($sql);
+            $query->execute($parametros);
+            return $query->fetchAll(PDO::FETCH_ASSOC);
+        } catch (PDOException $e) {
+             die("Error al buscar en la {$tabla}: " . $e->getMessage());
+        }
+
     }
 }

@@ -59,4 +59,32 @@ class Model
         App::get('database')->eliminar($this->getTable(), $this->propiedades['id']);
         return $this;
     }
+
+    public static function obtenerTodos()
+    {
+        $modelo = new static();  // new Usuario();
+        $registros = App::get('database')->obtenerRegistros($modelo->getTable());
+        return array_map(function ($registro) {
+            return new static($registro);
+        }, $registros);
+    }
+
+    public function __get($nombre)
+    {
+        if (array_key_exists($nombre, $this->propiedades)) {
+            return $this->propiedades[$nombre];
+        }
+
+        throw new Exception("La propiedad '{$nombre}' no existe en el modelo.");
+    }
+
+    public static  function buscarPor(array $parametros)
+    {
+        $modelo = new static();
+        $registros = App::get('database')->buscarPor($modelo->getTable(), $parametros);
+
+        return array_map(function ($registro) {
+            return new static($registro);
+        }, $registros);
+    }
 }

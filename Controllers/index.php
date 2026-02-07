@@ -1,7 +1,6 @@
 <?php
-// $query = require 'bootstrap.php';
 
-$tareas = App::get('database')->obtenerRegistros('tareas', 'Tarea');
+$tareas = Tarea::obtenerTodos();
 
 $tareasCompletadas = array_filter($tareas, function ($tarea) {
     return $tarea->completado;

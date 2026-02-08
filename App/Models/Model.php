@@ -1,5 +1,9 @@
 <?php
 
+namespace App\Models;
+
+use Core\App;
+
 class Model
 {
     protected $propiedades = [];
@@ -33,7 +37,7 @@ class Model
     private function guardar()
     {
         if (empty($this->tabla)) {
-            throw new Exception("La propiedad 'tabla' no está definida.");
+            throw new \Exception("La propiedad 'tabla' no está definida.");
         }
 
         App::get('database')->insertar($this->tabla, $this->propiedades);
@@ -75,7 +79,7 @@ class Model
             return $this->propiedades[$nombre];
         }
 
-        throw new Exception("La propiedad '{$nombre}' no existe en el modelo.");
+        throw new \Exception("La propiedad '{$nombre}' no existe en el modelo.");
     }
 
     public static  function buscarPor(array $parametros)

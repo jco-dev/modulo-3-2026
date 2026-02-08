@@ -1,20 +1,10 @@
 <?php
 
+use Core\App;
+use Core\Database\Conexion;
+use Core\Database\GeneradorConsultas;
+
 session_start();
-
-require 'Database/Conexion.php';
-require 'Database/GeneradorConsultar.php';
-require 'Database/Validador.php';
-
-require_once 'Core/App.php';
-require_once 'Core/Router.php';
-require_once 'Core/Request.php';
-require_once 'Core/Auth.php';
-
-require 'funciones.php';
-require_once 'Models/Tarea.php';
-require_once 'Models/Usuario.php';
-require 'Enums/ColoresEnum.php';
 
 App::set('config', require 'config.php');
 

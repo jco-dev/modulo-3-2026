@@ -1,5 +1,7 @@
 <?php
 
+namespace App\Enums;
+
 enum ColoresEnum: string
 {
     case RED   = '#FF0000';

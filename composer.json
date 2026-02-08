@@ -1,0 +1,20 @@
+{
+    "name": "juancarloscondori/modulo3",
+    "type": "project",
+    "authors": [
+        {
+            "name": "Juan Carlos Condori",
+            "email": "juanzapanacondori@gmail.com"
+        }
+    ],
+    "require": {},
+    "autoload": {
+        "psr-4": {
+            "App\\": "App/",
+            "Core\\": "Core/"
+        },
+        "files": [
+            "funciones.php"
+        ]
+    }
+}

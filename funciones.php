@@ -8,10 +8,13 @@ function dd($dato)
     die();
 }
 
-// function obtenerTareas($pdo)
-// {
-//     $query = $pdo->prepare("SELECT * FROM tareas");
-//     $query->execute();
+function view($nombre, $parametros = [])
+{
+    extract($parametros);
+    require "Views/$nombre.view.php";
+}
 
-//     return $query->fetchAll(PDO::FETCH_CLASS, 'Tarea');
-// }
+function redirect($ruta)
+{
+    header("Location: {$ruta}");
+}

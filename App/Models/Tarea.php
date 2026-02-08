@@ -1,6 +1,6 @@
 <?php
 
-require_once 'Models/Model.php';
+namespace App\Models;
 
 class Tarea extends Model
 {

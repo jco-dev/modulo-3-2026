@@ -1,5 +1,8 @@
 <?php
 
+namespace Core;
+
+use App\Models\Usuario;
 
 class Auth
 {

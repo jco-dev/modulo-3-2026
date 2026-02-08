@@ -1,5 +1,7 @@
 <?php
 
+namespace Core\Database;
+
 class Validador
 {
     private $reglas = [];

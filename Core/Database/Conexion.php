@@ -1,5 +1,9 @@
 <?php
 
+namespace Core\Database;
+
+use PDO;
+
 class Conexion
 {
     public static function conectar(array $config)
@@ -10,7 +14,7 @@ class Conexion
                 $config['user'],
                 $config['password']
             );
-        } catch (PDOException $error) {
+        } catch (\PDOException $error) {
             // die("Error de conexión: {$error->getMessage()}");
             die("Error de conexión a la base de datos");
         }

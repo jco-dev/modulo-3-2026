@@ -1,6 +1,7 @@
 <?php
 
-require_once 'Models/Model.php';
+
+namespace App\Models;
 
 class Usuario extends Model
 {

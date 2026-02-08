@@ -1,12 +1,15 @@
 <?php
 
+$dotenv = Dotenv\Dotenv::createImmutable(__DIR__);
+$dotenv->load();
+
 return [
     'database' => [
-        'type'     => 'mysql',
-        'host'     => '127.0.0.1',
-        'dbname'   => 'modulo3',
-        'user'     => 'root',
-        'password' => 'root',
+        'type'     => $_ENV['DB_TYPE'],
+        'host'     => $_ENV['DB_HOST'],
+        'dbname'   => $_ENV['DB_NAME'],
+        'user'     => $_ENV['DB_USER'],
+        'password' => $_ENV['DB_PASSWORD'],
     ],
     "error" => true
 ];
